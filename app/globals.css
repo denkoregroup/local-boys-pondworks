@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Themes: each one only swaps these colors. */
+:root {
+  --deep: #12343b;
+  --mist: #e6ecea;
+  --stone: #6e777a;
+  --accent: #c81f28;
+}
+:root[data-theme="koi"] {
+  --deep: #141414;
+  --mist: #f3f3f3;
+  --stone: #8a8a8a;
+  --accent: #c41c24;
+}
+:root[data-theme="garden"] {
+  --deep: #2f5d46;
+  --mist: #efe9da;
+  --stone: #7a7462;
+  --accent: #a92a1f;
+}
+
+@theme inline {
+  --color-deep: var(--deep);
+  --color-mist: var(--mist);
+  --color-stone: var(--stone);
+  --color-accent: var(--accent);
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-mist font-sans text-[17px] leading-relaxed text-deep;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display leading-tight font-extrabold text-balance;
+  }
+  h1 {
+    font-size: clamp(2.375rem, 6vw, 3.75rem);
+  }
+  h2 {
+    @apply text-3xl;
+  }
+  h3 {
+    @apply text-[22px];
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
