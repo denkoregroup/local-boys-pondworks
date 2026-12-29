@@ -11,7 +11,7 @@ export function Header() {
   return (
     <header className="bg-white px-2 pt-3 pb-1 text-center">
       <Image src={logo} alt={`${site.name}, established 2019`} className="mx-auto h-auto w-33" />
-      <nav className="flex flex-wrap justify-center gap-x-3 text-sm font-semibold sm:gap-x-8">
+      <nav className="flex flex-wrap justify-center gap-x-2.5 text-sm font-semibold sm:gap-x-8">
         {pages.map((p) => (
           <Link
             key={p.href}
